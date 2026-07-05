@@ -1,0 +1,14 @@
+# Node
+node_modules/
+frontend/dist/
+
+# Go
+backend/tmp/
+
+# Env files
+.env
+backend/.env
+frontend/.env
+
+# OS
+.DS_Store
