@@ -29,23 +29,25 @@ func main() {
 	todoRepo := todo.NewRepository(pool)
 	todoHandler := todo.NewHandler(todoRepo)
 
-	router.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{
-			"http://localhost:5173",
-			"https://todo-app-eight-phi-23.vercel.app",
-		},
-		AllowMethods:     []string{"GET", "POST", "PATCH", "DELETE", "OPTIONS"},
-		AllowHeaders:     []string{"Content-Type", "Authorization"},
-		AllowCredentials: true,
-	}))
+	router := gin.Default()
 
-	router.GET("/health", func(c *gin.Context) {
-		if err := pool.Ping(ctx); err != nil {
-			c.JSON(500, gin.H{"status": "db unreachable"})
-			return
-		}
-		c.JSON(200, gin.H{"status": "ok"})
-	})
+router.Use(cors.New(cors.Config{
+	AllowOrigins: []string{
+		"http://localhost:5173",
+		"https://todo-app-eight-phi-23.vercel.app",
+	},
+	AllowMethods:     []string{"GET", "POST", "PATCH", "DELETE", "OPTIONS"},
+	AllowHeaders:     []string{"Content-Type", "Authorization"},
+	AllowCredentials: true,
+}))
+
+router.GET("/health", func(c *gin.Context) {
+	if err := pool.Ping(ctx); err != nil {
+		c.JSON(500, gin.H{"status": "db unreachable"})
+		return
+	}
+	c.JSON(200, gin.H{"status": "ok"})
+})
 
 	router.POST("/register", authHandler.Register)
 	router.POST("/login", authHandler.Login)
