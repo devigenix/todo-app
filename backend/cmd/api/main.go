@@ -29,6 +29,7 @@ func main() {
 	todoRepo := todo.NewRepository(pool)
 	todoHandler := todo.NewHandler(todoRepo)
 
+	router := gin.Default()
 	router.Use(cors.New(cors.Config{
 		AllowOrigins:     []string{
 			"http://localhost:5173",
